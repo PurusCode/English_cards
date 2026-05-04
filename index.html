@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SRS Карточки</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <header id="topbar">
+    <button id="btn-theme" title="Тема">🌙</button>
+    <span id="streak">🔥 0</span>
+    <button id="btn-focus" title="Фокус">👁️</button>
+    <button id="btn-import" title="Импорт/Экспорт">📂</button>
+  </header>
+
+  <main id="app">
+    <input type="text" id="search" placeholder="🔍 Поиск слова...">
+    <div id="stats">
+      <span>✅ <b id="stat-known">0</b></span>
+      <span>🔄 <b id="stat-learning">0</b></span>
+      <span>❌ <b id="stat-unknown">0</b></span>
+    </div>
+
+    <div id="card-wrapper">
+      <div id="card" class="flip">
+        <div id="card-front">
+          <h2 id="word-en">Загрузка...</h2>
+          <p id="transcription"></p>
+          <p id="example"></p>
+          <p id="mnemonic"></p>
+        </div>
+        <div id="card-back">
+          <h2 id="word-ru"></h2>
+          <button id="btn-dict">🌐 Словарь</button>
+        </div>
+      </div>
+      <div id="undo-bar" class="hidden">
+        <span>Действие отменено</span>
+        <button id="btn-undo">ОТМЕНИТЬ</button>
+      </div>
+    </div>
+
+    <div id="controls" class="visible">
+      <button class="btn-difficulty" data-level="hard">🔴 Сложно</button>
+      <button class="btn-difficulty" data-level="normal">🔵 Нормально</button>
+      <button class="btn-difficulty" data-level="easy">🟢 Легко</button>
+    </div>
+
+    <div id="empty-state" class="hidden">
+      <h3>🎉 Все слова на сегодня изучены!</h3>
+      <button id="btn-add" class="btn-primary">➕ Добавить слово</button>
+    </div>
+  </main>
+
+  <!-- Модальные окна -->
+  <div id="modal-add" class="modal hidden">
+    <div class="modal-content">
+      <h3>Новое слово</h3>
+      <input id="add-en" placeholder="Слово (EN)">
+      <input id="add-ru" placeholder="Значение (RU)">
+      <input id="add-tr" placeholder="Транскрипция (IPA)">
+      <textarea id="add-ex" placeholder="Пример"></textarea>
+      <textarea id="add-mn" placeholder="Мнемоника"></textarea>
+      <div class="modal-actions">
+        <button id="btn-save" class="btn-primary">💾 Сохранить</button>
+        <button id="btn-cancel-add">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-ie" class="modal hidden">
+    <div class="modal-content">
+      <h3>Данные</h3>
+      <button id="btn-export" class="btn-primary">📤 Экспорт CSV</button>
+      <input type="file" id="csv-import" accept=".csv" style="display:none">
+      <button id="btn-trigger-import" class="btn-primary">📥 Импорт CSV</button>
+      <button id="btn-close-ie">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
