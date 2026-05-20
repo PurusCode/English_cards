@@ -245,8 +245,8 @@ function applyTheme() {
 }
 
 function flipCard() {
-  state.flipped = true;
-  document.getElementById('card').classList.add('flipped');
+  const cardEl = document.getElementById('card');
+  cardEl.classList.toggle('flipped'); // Переключаем класс: добавил/убрал
 }
 
 function renderCard() {
@@ -266,23 +266,25 @@ function renderCard() {
   empty.style.display = 'none';
   if (!state.focus) controls.style.display = 'flex';
 
-  // Данные
+  // Данные карточки
   document.getElementById('word-en').textContent = card.wordEn;
   document.getElementById('transcription').textContent = card.transcription ? `[${card.transcription}]` : '';
   document.getElementById('example').textContent = card.example ? `🗣️ ${card.example}` : '';
   document.getElementById('mnemonic').textContent = card.mnemonic ? ` ${card.mnemonic}` : '';
   document.getElementById('word-ru').textContent = card.meaningRu;
 
-  // Сброс состояния
-  state.flipped = false;
+  // 🔄 СБРАСЫВАЕМ состояние переворота при загрузке НОВОЙ карточки
+  // Но НЕ блокируем дальнейшие перевороты!
   document.getElementById('card').classList.remove('flipped');
   
-  //  Озвучка (TTS)
-  if ('speechSynthesis' in window) {
+  // 🔊 Озвучка (только при первом показе)
+  if ('speechSynthesis' in window && !card.hasBeenSpoken) {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(card.wordEn);
     u.lang = 'en-US';
     speechSynthesis.speak(u);
+    // Помечаем, что уже озвучили, чтобы не повторять при переворотах
+    card.hasBeenSpoken = true;
   }
 }
 
