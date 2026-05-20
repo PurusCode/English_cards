@@ -68,9 +68,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // --- Слушатели событий ---
   
-  // Переворот карточки
+  // Переворот карточки (без ограничений)
   document.getElementById('card').addEventListener('click', () => {
-    if (!state.flipped) flipCard(); // Переворачиваем только лицом вверх
+    flipCard(); // ← убрали условие, теперь просто переключает туда-обратно
   });
 
   // Свайпы
